@@ -3,7 +3,9 @@ local tier_recipes = {}
 local generate_recycling_recipe = function(recipe, probability, tier)
 	local tier_recipe = table.deepcopy(recipe)
 	tier_recipe.name = tier_recipe.name .. "-" .. tier
-	tier_recipe.category = "recycling-" .. tier
+	tier_recipe.localised_name[1] = "recipe-name.recycling-" .. tier
+	tier_recipe.additional_categories = { "recycling-" .. tier }
+
 	for _, result in pairs(tier_recipe.results) do
 		-- calc probability. default 25%
 		local final_probability = probability / 25
@@ -38,5 +40,3 @@ end
 if next(tier_recipes) ~= nil then
 	data:extend(tier_recipes)
 end
-
---  string.find(name, "-recycling") and recipe.auto_recycle ~= false 

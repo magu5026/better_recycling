@@ -20,7 +20,7 @@ recycler2_entity.name = "recycler-2"
 recycler2_entity.minable.result = "recycler-2"
 recycler2_entity.crafting_categories = { "recycling-2", "recycling-or-hand-crafting" }
 recycler2_entity.energy_usage = "360kW"
-recycler2_entity.crafting_speed = 0.75
+--recycler2_entity.crafting_speed = 0.75
 recycler2_entity.next_upgrade = "recycler-3"
 for _, direction in pairs(directions) do
     for _, layer in pairs(recycler2_entity.graphics_set.animation[direction].layers) do
@@ -67,7 +67,7 @@ recycler3_entity.name = "recycler-3"
 recycler3_entity.minable.result = "recycler-3"
 recycler3_entity.crafting_categories = { "recycling-3", "recycling-or-hand-crafting" }
 recycler3_entity.energy_usage = "900kW"
-recycler3_entity.crafting_speed = 1.25
+--recycler3_entity.crafting_speed = 1.25
 for _, direction in pairs(directions) do
     for _, layer in pairs(recycler3_entity.graphics_set.animation[direction].layers) do
         layer.tint = recycler3_tint

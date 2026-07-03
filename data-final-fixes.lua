@@ -9,8 +9,8 @@ end
 local generate_self_recycling_recipe = function(item)
 	if item.auto_recycle == false then return end
 
-	if not data.raw.recipe[item.name .. "-recycling"] or not data.raw.recipe[item.name .. "-recycling-2"] or not data.raw.recipe[item.name .. "-recycling-3"] then
-		if not string.find(item.name, "-barrel") then
+	if not (data.raw.recipe[item.name .. "-recycling-2"] or data.raw.recipe[item.name .. "-recycling-3"]) then
+		if not (string.find(item.name, "-barrel") or item.name == "scrap") then
 			recycling.generate_self_recycling_recipe(item, 0.3750, 2)
 			recycling.generate_self_recycling_recipe(item, 0.5000, 3)
 		end

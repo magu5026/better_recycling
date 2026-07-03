@@ -19,8 +19,13 @@ for _, direction in pairs(directions) do
         layer.tint = recycler2_tint
     end
 end
-
-data:extend({ recycler2_entity })
+recycler2_entity.icons = {
+    {
+        icon = recycler2_entity.icon,
+        tint = recycler2_tint,
+    }
+}
+recycler2_entity.icon = nil
 
 local recycler2_item = table.deepcopy(data.raw.item['recycler'])
 recycler2_item.name = "recycler-2"
@@ -34,16 +39,16 @@ recycler2_item.icons = {
 }
 recycler2_item.icon = nil
 
-
-data:extend({ recycler2_item })
-
 local recycler2_recipe = table.deepcopy(data.raw.recipe['recycler'])
 recycler2_recipe.name = "recycler-2"
 table.insert(recycler2_recipe.ingredients, { type = "item", name = "recycler", amount = 2 })
 recycler2_recipe.results = { { type = "item", name = "recycler-2", amount = 1 } }
 recycler2_recipe.enabled = false
 
+data:extend({ recycler2_entity })
+data:extend({ recycler2_item })
 data:extend({ recycler2_recipe })
+
 
 
 local recycler3_entity = table.deepcopy(data.raw.furnace['recycler'])
@@ -60,8 +65,13 @@ for _, direction in pairs(directions) do
         layer.tint = recycler3_tint
     end
 end
-
-data:extend({ recycler3_entity })
+recycler3_entity.icons = {
+    {
+        icon = recycler3_entity.icon,
+        tint = recycler3_tint,
+    }
+}
+recycler3_entity.icon = nil
 
 local recycler3_item = table.deepcopy(data.raw.item['recycler'])
 recycler3_item.name = "recycler-3"
@@ -75,14 +85,14 @@ recycler3_item.icons = {
 }
 recycler3_item.icon = nil
 
-data:extend({ recycler3_item })
-
 local recycler3_recipe = table.deepcopy(data.raw.recipe['recycler'])
 recycler3_recipe.name = "recycler-3"
 table.insert(recycler3_recipe.ingredients, { type = "item", name = "recycler-2", amount = 2 })
 recycler3_recipe.results = { { type = "item", name = "recycler-3", amount = 1 } }
 recycler3_recipe.enabled = false
 
+data:extend({ recycler3_entity })
+data:extend({ recycler3_item })
 data:extend({ recycler3_recipe })
 
 

@@ -31,7 +31,7 @@ local function get_item_localised_name(name)
       type_name = "tile"
     end
   end
-  return prototype and prototype.localised_name or {type_name.."-name."..name}
+  return prototype and prototype.localised_name or { type_name .. "-name." .. name }
 end
 
 function generate_recycling_recipe_icons_from_item(item)
@@ -60,7 +60,8 @@ function generate_recycling_recipe_icons_from_item(item)
     }
     for i = 1, #item.icons do
       local icon = table.deepcopy(item.icons[i]) -- we are gonna change the scale, so must copy the table
-      icon.scale = ((icon.scale == nil) and (0.5 * defines.default_icon_size / (icon.icon_size or defines.default_icon_size)) or icon.scale) * 0.8
+      icon.scale = ((icon.scale == nil) and (0.5 * defines.default_icon_size / (icon.icon_size or defines.default_icon_size)) or icon.scale) *
+          0.8
       icon.shift = util.mul_shift(icon.shift, 0.8)
       icons[#icons + 1] = icon
     end
@@ -75,7 +76,7 @@ end
 function add_recipe_values(structure, input, result, probability, tier)
   local result_count
   local input_result = nil
-  for k,v in pairs(util.normalize_recipe_products(input)) do
+  for k, v in pairs(util.normalize_recipe_products(input)) do
     if v.type == "item" then
       if input_result then return end -- more than one result item
       if v.amount_min == v.amount_max then
@@ -88,7 +89,7 @@ function add_recipe_values(structure, input, result, probability, tier)
   if not input_result then return end
 
   if not result_count then
-    error("Recycling recipe "..input.name.." has no result count.")
+    error("Recycling recipe " .. input.name .. " has no result count.")
   end
 
   local result_item = get_prototype("item", input_result)
@@ -96,28 +97,34 @@ function add_recipe_values(structure, input, result, probability, tier)
   if not input.ingredients then return end
 
   structure.results = {}
-  structure.ingredients = {{type = "item", name = input_result, amount = 1}}
+  structure.ingredients = { { type = "item", name = input_result, amount = 1 } }
 
   local multiplier = result_count
   structure.energy_required = (input.energy_required or 0.5) / 16
 
-  local result_crafting_tint = {primary = {0.5,0.5,0.5,0.5}, secondary = {0.5,0.5,0.5,0.5}, tertiary = {0.5,0.5,0.5,0.5}, quaternary = {0.5,0.5,0.5,0.5}}
+  if structure.energy_required < 0.0125 then
+    -- 0.2 / 16
+    log('Fix energy_required: ' .. input.name .. ' (before: ' .. structure.energy_required .. ' after: 0.0125)')
+    structure.energy_required = 0.0125
+  end
+
+  local result_crafting_tint = { primary = { 0.5, 0.5, 0.5, 0.5 }, secondary = { 0.5, 0.5, 0.5, 0.5 }, tertiary = { 0.5, 0.5, 0.5, 0.5 }, quaternary = { 0.5, 0.5, 0.5, 0.5 } }
 
   for k, ingredient in pairs(input.ingredients) do
     if ingredient.type ~= "fluid" then
       local final_name = ingredient[1] or ingredient.name
       local final_amount = ingredient[2] or ingredient.amount
       local final_probability = probability * multiplier * (ingredient.result_count or 1)
-      
+
       local remainder = final_amount % final_probability
       final_amount = final_amount / final_probability
       local final_extra_fraction = remainder / final_probability
 
-      table.insert(structure.results, {type = "item", name = final_name, amount = final_amount, extra_count_fraction = final_extra_fraction})
-
+      table.insert(structure.results,
+        { type = "item", name = final_name, amount = final_amount, extra_count_fraction = final_extra_fraction })
     elseif ingredient.type == "fluid" then
       local flow_color = data.raw.fluid[ingredient.name].flow_color
-      local normalized_flow_color = {(flow_color[1] or flow_color.r or 0), (flow_color[2] or flow_color.g or 0), (flow_color[3] or flow_color.b or 0)}
+      local normalized_flow_color = { (flow_color[1] or flow_color.r or 0), (flow_color[2] or flow_color.g or 0), (flow_color[3] or flow_color.b or 0) }
       if normalized_flow_color[1] > 1 or normalized_flow_color[2] > 1 or normalized_flow_color[3] > 1 then
         normalized_flow_color[1] = normalized_flow_color[1] / 255
         normalized_flow_color[2] = normalized_flow_color[2] / 255
@@ -125,9 +132,9 @@ function add_recipe_values(structure, input, result, probability, tier)
       end
       result_crafting_tint.tertiary =
       {
-        normalized_flow_color[1] + ((1 - normalized_flow_color[1])*0.5),
-        normalized_flow_color[2] + ((1 - normalized_flow_color[2])*0.5),
-        normalized_flow_color[3] + ((1 - normalized_flow_color[3])*0.5)
+        normalized_flow_color[1] + ((1 - normalized_flow_color[1]) * 0.5),
+        normalized_flow_color[2] + ((1 - normalized_flow_color[2]) * 0.5),
+        normalized_flow_color[3] + ((1 - normalized_flow_color[3]) * 0.5)
       }
       result_crafting_tint.quaternary = data.raw.fluid[ingredient.name].base_color
     end
@@ -138,7 +145,7 @@ function add_recipe_values(structure, input, result, probability, tier)
   structure.unlock_results = false
 
   result.name = input_result .. "-recycling-" .. tier
-  result.localised_name = {"recipe-name.recycling", get_item_localised_name(input_result)}
+  result.localised_name = { "recipe-name.recycling", get_item_localised_name(input_result) }
   result.icon = nil
   result.icons = generate_recycling_recipe_icons_from_item(result_item)
   result.crafting_machine_tint = result_crafting_tint
@@ -164,7 +171,12 @@ local default_can_recycle = function(recipe)
   if recipe.category == "chemistry-or-cryogenics" and recipe.name ~= "battery" then return end
   if recipe.category == "crushing" then return end
 
-  local recycling_metallurgy = {["big-mining-drill"]=true, ["turbo-transport-belt"]=true, ["turbo-underground-belt"]=true, ["turbo-splitter"]=true}
+  local recycling_metallurgy = {
+    ["big-mining-drill"] = true,
+    ["turbo-transport-belt"] = true,
+    ["turbo-underground-belt"] = true,
+    ["turbo-splitter"] = true
+  }
   if recipe.category == "metallurgy" and recycling_metallurgy[recipe.name] == nil then return end
   if recipe.category == "organic" then return end
 
@@ -185,7 +197,7 @@ local generate_recycling_recipe = function(recipe, can_recycle, probability, tie
 
   local recipe_subgroup = recipe.subgroup
   if not recipe_subgroup then
-    for subtype,_ in pairs(defines.prototypes.item) do
+    for subtype, _ in pairs(defines.prototypes.item) do
       local subtype = data.raw[subtype]
       if recipe.main_product and subtype then
         local original_recipe = subtype[recipe.main_product]
@@ -214,13 +226,14 @@ end
 
 local function generate_self_recycling_recipe(item, probability, tier)
   local icons = generate_recycling_recipe_icons_from_item(item)
-  local default_machine_tints = {primary = {0.125,0.125,0.125,0.125}, secondary = {0.125,0.125,0.125,0.125}, tertiary = {0.125,0.125,0.125,0.125}, quaternary = {0.125,0.125,0.125,0.125}}
-  local crafting_machine_tint = data.raw.recipe[item.name] and data.raw.recipe[item.name].crafting_machine_tint or default_machine_tints
+  local default_machine_tints = { primary = { 0.125, 0.125, 0.125, 0.125 }, secondary = { 0.125, 0.125, 0.125, 0.125 }, tertiary = { 0.125, 0.125, 0.125, 0.125 }, quaternary = { 0.125, 0.125, 0.125, 0.125 } }
+  local crafting_machine_tint = data.raw.recipe[item.name] and data.raw.recipe[item.name].crafting_machine_tint or
+      default_machine_tints
   data:extend({
     {
       type = "recipe",
       name = item.name .. "-recycling-" .. tier,
-      localised_name = {"recipe-name.recycling", get_item_localised_name(item.name)},
+      localised_name = { "recipe-name.recycling", get_item_localised_name(item.name) },
       icon = nil,
       icons = icons,
       subgroup = item.subgroup,
@@ -228,9 +241,9 @@ local function generate_self_recycling_recipe(item, probability, tier)
       hidden = true,
       enabled = true,
       unlock_results = false,
-      ingredients = {{type = "item", name = item.name, amount = 1, ignored_by_stats = 1}},
-      results = {{type = "item", name = item.name, amount = 1, probability = probability, ignored_by_stats = 1}}, -- Will show as consumed when item is destroyed
-      energy_required = (data.raw.recipe[item.name] and data.raw.recipe[item.name].energy_required or 0.5 )/16,
+      ingredients = { { type = "item", name = item.name, amount = 1, ignored_by_stats = 1 } },
+      results = { { type = "item", name = item.name, amount = 1, probability = probability, ignored_by_stats = 1 } }, -- Will show as consumed when item is destroyed
+      energy_required = (data.raw.recipe[item.name] and data.raw.recipe[item.name].energy_required or 0.5) / 16,
       crafting_machine_tint = crafting_machine_tint
     }
   })

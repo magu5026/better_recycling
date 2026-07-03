@@ -29,7 +29,7 @@ local try_catch = function(func, ...)
 end
 
 for name, recipe in pairs(data.raw.recipe) do
-	if string.find(name, "-recycling") and name ~= "scrap-recycling" then
+	if string.find(name, "-recycling") and recipe.category == "recycling" then
 		try_catch(generate_recycling_recipe, recipe, 37.50, 2)
 		try_catch(generate_recycling_recipe, recipe, 50.00, 3)
 	end
@@ -38,3 +38,5 @@ end
 if next(tier_recipes) ~= nil then
 	data:extend(tier_recipes)
 end
+
+--  string.find(name, "-recycling") and recipe.auto_recycle ~= false 

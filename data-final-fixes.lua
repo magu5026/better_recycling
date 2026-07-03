@@ -1,26 +1,40 @@
-local recycling = require("recycling")
+local tier_recipes = {}
 
--- Generating the recycle (reverse) recipes
+local generate_recycling_recipe = function(recipe, probability, tier)
+	local tier_recipe = table.deepcopy(recipe)
+	tier_recipe.name = tier_recipe.name .. "-" .. tier
+	tier_recipe.category = "recycling-" .. tier
+	for _, result in pairs(tier_recipe.results) do
+		-- calc probability. default 25%
+		local final_probability = probability / 25
+
+		-- generate_self_recycling_recipe
+		if result.amount and result.probability then
+			result.probability = probability / 100
+			-- generate_recycling_recipe
+		else
+			result.amount = result.amount * final_probability
+			result.extra_count_fraction = result.amount % 1
+		end
+	end
+
+	table.insert(tier_recipes, tier_recipe)
+end
+
+local try_catch = function(func, ...)
+	local status, err = pcall(func, ...)
+	if status == false or err then
+		log(err)
+	end
+end
+
 for name, recipe in pairs(data.raw.recipe) do
-	recycling.generate_recycling_recipe(recipe, nil, 100 / 37.50, 2)
-	recycling.generate_recycling_recipe(recipe, nil, 100 / 50.00, 3)
-end
-
-local generate_self_recycling_recipe = function(item)
-	if item.auto_recycle == false then return end
-
-	if not (data.raw.recipe[item.name .. "-recycling-2"] or data.raw.recipe[item.name .. "-recycling-3"]) then
-		if not (string.find(item.name, "-barrel") or item.name == "scrap") then
-			recycling.generate_self_recycling_recipe(item, 0.3750, 2)
-			recycling.generate_self_recycling_recipe(item, 0.5000, 3)
-		end
+	if string.find(name, "-recycling") and name ~= "scrap-recycling" then
+		try_catch(generate_recycling_recipe, recipe, 37.50, 2)
+		try_catch(generate_recycling_recipe, recipe, 50.00, 3)
 	end
 end
 
-for type_name in pairs(defines.prototypes.item) do
-	if data.raw[type_name] then
-		for k, item in pairs(data.raw[type_name]) do
-			generate_self_recycling_recipe(item)
-		end
-	end
+if next(tier_recipes) ~= nil then
+	data:extend(tier_recipes)
 end

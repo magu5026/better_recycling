@@ -18,7 +18,7 @@ local directions = { "north", "east", "south", "west" }
 local recycler2_entity = table.deepcopy(data.raw.furnace['recycler'])
 recycler2_entity.name = "recycler-2"
 recycler2_entity.minable.result = "recycler-2"
-recycler2_entity.crafting_categories = { "recycling-2", "recycling-or-hand-crafting" }
+recycler2_entity.crafting_categories = { "recycling-2" }
 recycler2_entity.energy_usage = "360kW"
 --recycler2_entity.crafting_speed = 0.75
 recycler2_entity.next_upgrade = "recycler-3"
@@ -65,9 +65,10 @@ data:extend({ recycler2_recipe })
 local recycler3_entity = table.deepcopy(data.raw.furnace['recycler'])
 recycler3_entity.name = "recycler-3"
 recycler3_entity.minable.result = "recycler-3"
-recycler3_entity.crafting_categories = { "recycling-3", "recycling-or-hand-crafting" }
+recycler3_entity.crafting_categories = { "recycling-3" }
 recycler3_entity.energy_usage = "900kW"
 --recycler3_entity.crafting_speed = 1.25
+recycler3_entity.next_upgrade = nil
 for _, direction in pairs(directions) do
     for _, layer in pairs(recycler3_entity.graphics_set.animation[direction].layers) do
         layer.tint = recycler3_tint
@@ -113,7 +114,7 @@ data:extend({
         name = "recycling-2",
         localised_name = { "technology-name.recycling-2" },
         localised_description = { "technology-description.recycling-2" },
-        icon = "__quality__/graphics/technology/recycling.png",
+        icon = "__recycler__/graphics/technology/recycling.png",
         icon_size = 256,
         effects =
         {
@@ -147,7 +148,7 @@ data:extend({
         name = "recycling-3",
         localised_name = { "technology-name.recycling-3" },
         localised_description = { "technology-description.recycling-3" },
-        icon = "__quality__/graphics/technology/recycling.png",
+        icon = "__recycler__/graphics/technology/recycling.png",
         icon_size = 256,
         effects =
         {
@@ -177,3 +178,6 @@ data:extend({
         upgrade = true
     }
 })
+
+table.insert(data.raw["utility-constants"].default.factoriopedia_recycling_recipe_categories, "recycling-2")
+table.insert(data.raw["utility-constants"].default.factoriopedia_recycling_recipe_categories, "recycling-3")

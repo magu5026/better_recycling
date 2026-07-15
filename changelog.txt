@@ -1,4 +1,13 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.1
+Date: 2026-07-15
+  Balancing:
+    - Reduced Costs of science packs for recycler2 and recycler3.
+  Compatibility:
+    - Removed space age dependency.
+  Bugfixes:
+    - Fixed a crash related to Krastorio 2 Spaced Out (685b4bc2ad10e1263ff0238e)
+---------------------------------------------------------------------------------------------------
 Version: 2.1.0
 Date: 2026-07-03
   Major Features:

@@ -1,9 +1,17 @@
 {
   "name": "better_recycling",
-  "version": "2.1.0",
-  "factorio_version": "2.1",
+  "version": "2.1.1",
   "title": "Better Recycling",
   "author": "magu5026",
   "description": "Adds improved recyclers to the game, as well as blueprints with better yields.",
-  "dependencies": ["base", "space-age"]
+  "dependencies": [
+    "base >= 2.1.0",
+    "quality >= 2.1.0",
+    "? space-age >= 2.1.0",
+    "(?) Krastorio2",
+    "(?) Krastorio2-spaced-out"
+  ],
+  "expansion_required": true,
+  "quality_required": true,
+  "factorio_version": "2.1"
 }

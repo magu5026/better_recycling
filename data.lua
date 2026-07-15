@@ -108,76 +108,83 @@ data:extend({ recycler3_item })
 data:extend({ recycler3_recipe })
 
 
-data:extend({
+local recycler2_tech =
+{
+    type = "technology",
+    name = "recycling-2",
+    localised_name = { "technology-name.recycling-2" },
+    localised_description = { "technology-description.recycling-2" },
+    icon = "__recycler__/graphics/technology/recycling.png",
+    icon_size = 256,
+    effects =
     {
-        type = "technology",
-        name = "recycling-2",
-        localised_name = { "technology-name.recycling-2" },
-        localised_description = { "technology-description.recycling-2" },
-        icon = "__recycler__/graphics/technology/recycling.png",
-        icon_size = 256,
-        effects =
         {
-            {
-                type = "unlock-recipe",
-                recipe = "recycler-2"
-            },
+            type = "unlock-recipe",
+            recipe = "recycler-2"
         },
-        prerequisites = { "recycling", "cryogenic-science-pack" },
-        unit =
-        {
-            count = 50000,
-            ingredients =
-            {
-                { "automation-science-pack",      2 },
-                { "logistic-science-pack",        2 },
-                { "chemical-science-pack",        2 },
-                { "production-science-pack",      2 },
-                { "utility-science-pack",         2 },
-                { "space-science-pack",           2 },
-                { "electromagnetic-science-pack", 2 },
-                { "agricultural-science-pack",    1 },
-                { "cryogenic-science-pack",       1 }
-            },
-            time = 120
-        },
-        upgrade = true
     },
+    prerequisites = { "recycling" },
+    unit =
     {
-        type = "technology",
-        name = "recycling-3",
-        localised_name = { "technology-name.recycling-3" },
-        localised_description = { "technology-description.recycling-3" },
-        icon = "__recycler__/graphics/technology/recycling.png",
-        icon_size = 256,
-        effects =
+        count = 25000,
+        ingredients =
         {
-            {
-                type = "unlock-recipe",
-                recipe = "recycler-3"
-            },
+            { "automation-science-pack", 2 },
+            { "logistic-science-pack",   2 },
+            { "chemical-science-pack",   2 },
+            { "production-science-pack", 2 },
+            { "utility-science-pack",    2 },
+            { "space-science-pack",      2 }
         },
-        prerequisites = { "recycling-2" },
-        unit =
+        time = 30
+    },
+    upgrade = true
+}
+
+local recycler3_tech =
+{
+    type = "technology",
+    name = "recycling-3",
+    localised_name = { "technology-name.recycling-3" },
+    localised_description = { "technology-description.recycling-3" },
+    icon = "__recycler__/graphics/technology/recycling.png",
+    icon_size = 256,
+    effects =
+    {
         {
-            count = 500000,
-            ingredients =
-            {
-                { "automation-science-pack",      5 },
-                { "logistic-science-pack",        5 },
-                { "chemical-science-pack",        5 },
-                { "production-science-pack",      5 },
-                { "utility-science-pack",         5 },
-                { "space-science-pack",           5 },
-                { "electromagnetic-science-pack", 5 },
-                { "agricultural-science-pack",    2 },
-                { "cryogenic-science-pack",       2 }
-            },
-            time = 120
+            type = "unlock-recipe",
+            recipe = "recycler-3"
         },
-        upgrade = true
-    }
-})
+    },
+    prerequisites = { "recycling-2" },
+    unit =
+    {
+        count = 100000,
+        ingredients =
+        {
+            { "automation-science-pack", 5 },
+            { "logistic-science-pack",   5 },
+            { "chemical-science-pack",   5 },
+            { "production-science-pack", 5 },
+            { "utility-science-pack",    5 },
+            { "space-science-pack",      5 }
+        },
+        time = 60
+    },
+    upgrade = true
+}
+
+if mods['space-age'] then
+    table.insert(recycler2_tech.prerequisites, "cryogenic-science-pack")
+    table.insert(recycler2_tech.unit.ingredients, { "electromagnetic-science-pack", 1 })
+    table.insert(recycler2_tech.unit.ingredients, { "agricultural-science-pack", 1 })
+    table.insert(recycler2_tech.unit.ingredients, { "cryogenic-science-pack", 1 })
+
+    table.insert(recycler3_tech.unit.ingredients, { "electromagnetic-science-pack", 2 })
+    table.insert(recycler3_tech.unit.ingredients, { "agricultural-science-pack", 2 })
+    table.insert(recycler3_tech.unit.ingredients, { "cryogenic-science-pack", 2 })
+end
+data:extend({ recycler2_tech, recycler3_tech })
 
 table.insert(data.raw["utility-constants"].default.factoriopedia_recycling_recipe_categories, "recycling-2")
 table.insert(data.raw["utility-constants"].default.factoriopedia_recycling_recipe_categories, "recycling-3")
